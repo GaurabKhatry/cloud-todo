@@ -1,0 +1,7 @@
+<h2>Add a Task</h2>
+<form method="POST">
+    {% csrf_token %}
+    {{ form }}
+    <button type="submit">Save</button>
+</form>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

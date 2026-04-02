@@ -1,0 +1,40 @@
+<h2>My Tasks</h2>
+<p><a href="{% url 'add_task' %}">+ Add Task</a></p>
+
+<ul>
+    {% for task in tasks %}
+    <li>
+        {% if task.completed %}
+        <span style="text-decoration: line-through;">
+            <strong>{{ task.title }}</strong> - {{ task.description }}
+        </span>
+        {% else %}
+        <strong>{{ task.title }}</strong> - {{ task.description }}
+        {% endif %}
+        {% if task.completed %}
+        <span>(Completed)</span>
+        {% else %}
+        <span>(Pending)</span>
+        {% endif %}
+        <form method="POST" action="{% url 'toggle_task' task.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">
+                {% if task.completed %}Mark Incomplete{% else %}Mark Complete{% endif %}
+            </button>
+        </form>
+        <form method="POST" action="{% url 'delete_task' task.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" onclick="return confirm('Delete this?')">Delete</button>
+        </form>
+    </li>
+    {% empty %}
+    <li>No tasks yet.</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<form action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+<p><a href="{% url 'login' %}">Login</a></p>
